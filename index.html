@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>病恋体检测试 · 16 种爱的主风格</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#08060c;
+    --rose:#d43b5e;
+    --rose-soft:#f0748c;
+    --rose-dim:#7d1f33;
+    --ink:#f3eaee;
+    --muted:#a491a2;
+    --line:rgba(255,255,255,.10);
+    --glass:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 900px 620px at 50% -12%, #45122a 0%, rgba(40,12,28,.85) 38%, rgba(12,8,16,.96) 72%, #08060c 100%),
+      #08060c;
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+    overflow-x:hidden;
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.055;
+    background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  .glow{
+    position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(212,59,94,.20),transparent 68%);
+    filter:blur(20px);z-index:0;
+  }
+  .glow.g1{top:-220px;left:-180px;}
+  .glow.g2{bottom:-260px;right:-200px;background:radial-gradient(circle,rgba(120,60,180,.20),transparent 68%);}
+
+  .nav{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,4vw,40px);
+    background:rgba(8,6,12,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .brand{display:flex;align-items:center;gap:10px;}
+  .nav .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 12px var(--rose);}
+  .nav .brand span{font-size:13px;letter-spacing:.28em;color:var(--muted);}
+  .nav .tag{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.18em;color:rgba(212,59,94,.8);border:1px solid rgba(212,59,94,.35);padding:5px 10px;border-radius:999px;}
+
+  main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,28px) 80px;}
+  .screen{display:none;}
+  .screen.active{display:block;animation:fade .5s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+  /* ---------- 开始页 ---------- */
+  .hero{text-align:center;padding-top:clamp(8px,4vh,40px);}
+  .eyebrow{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.42em;color:var(--rose-soft);opacity:.85;}
+  .title{
+    font-size:clamp(38px,9vw,64px);font-weight:900;line-height:1.08;margin:20px 0 6px;
+    background:linear-gradient(180deg,#fff 0%,#ffd6de 42%,var(--rose) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:.06em;
+  }
+  .title-en{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.5em;color:rgba(255,255,255,.28);margin-bottom:26px;}
+  .lead{font-size:15px;line-height:2;color:#d8c6d2;max-width:520px;margin:0 auto;}
+  .axis{
+    margin:32px auto 0;max-width:560px;padding:22px;
+    background:var(--glass);border:1px solid var(--line);border-radius:18px;
+  }
+  .axis-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .axis-row span{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.12em;color:var(--muted);}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;letter-spacing:.06em;
+    border:1px solid rgba(212,59,94,.28);background:rgba(212,59,94,.09);color:#f7cbd5;
+  }
+  .chip.alt{border-color:rgba(140,110,220,.34);background:rgba(120,90,200,.12);color:#d9ccf7;}
+  .times{font-family:"Noto Sans SC",sans-serif;font-size:15px;color:var(--rose-soft);margin:0 4px;}
+  .formula{font-family:"Noto Sans SC",sans-serif;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.08em;padding-top:6px;border-top:1px dashed rgba(255,255,255,.1);}
+
+  .meta-strip{display:flex;justify-content:center;gap:clamp(18px,6vw,48px);margin:30px 0 34px;flex-wrap:wrap;}
+  .meta-strip .item{text-align:center;}
+  .meta-strip .num{display:block;font-size:26px;font-weight:900;color:#fff;letter-spacing:.04em;}
+  .meta-strip .lb{display:block;font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.22em;color:var(--muted);margin-top:4px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:500;letter-spacing:.16em;
+    padding:16px 44px;border-radius:999px;border:0;cursor:pointer;
+    color:#fff;background:linear-gradient(135deg,#e0455f,#b3243f 55%,#7d1f33);
+    box-shadow:0 12px 34px -12px rgba(212,59,94,.85),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(212,59,94,.95),inset 0 1px 0 rgba(255,255,255,.3);}
+  .btn:active{transform:translateY(0);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:#e6d4dc;box-shadow:none;font-weight:400;}
+  .btn.ghost:hover{border-color:rgba(212,59,94,.5);color:#fff;}
+
+  .fineprint{margin-top:26px;font-family:"Noto Sans SC",sans-serif;font-size:11px;line-height:1.9;color:rgba(255,255,255,.3);letter-spacing:.04em;}
+
+  /* ---------- 答题页 ---------- */
+  .quizbar{position:sticky;top:57px;z-index:15;padding:14px 0 12px;background:linear-gradient(180deg,rgba(8,6,12,.92),rgba(8,6,12,.6) 70%,transparent);}
+  .qmeta{display:flex;justify-content:space-between;align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:10px;}
+  .qmeta .now{color:var(--rose-soft);}
+  .track{height:2px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;}
+  .track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose-dim),var(--rose) 60%,#ff96a8);transition:width .45s cubic-bezier(.4,0,.2,1);}
+
+  .qcard{margin-top:26px;padding:clamp(22px,4vw,34px);border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9);}
+  .qindex{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.3em;color:rgba(212,59,94,.75);margin-bottom:14px;}
+  .qtext{font-size:clamp(18px,2.6vw,21px);line-height:1.85;font-weight:600;color:#fdf6f8;}
+  .opts{margin-top:24px;display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+    padding:15px 17px;border-radius:14px;
+    background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.09);
+    color:#e4d6dd;font-family:"Noto Serif SC",serif;font-size:14.5px;line-height:1.7;
+    transition:all .18s ease;
+  }
+  .opt:hover{background:rgba(212,59,94,.1);border-color:rgba(212,59,94,.45);transform:translateX(3px);}
+  .opt .k{flex:0 0 22px;height:22px;line-height:20px;text-align:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--muted);transition:all .18s ease;}
+  .opt .t{flex:1;}
+  .opt.sel{background:linear-gradient(120deg,rgba(212,59,94,.34),rgba(212,59,94,.14));border-color:rgba(240,116,140,.85);color:#fff;box-shadow:0 10px 30px -16px rgba(212,59,94,.9);}
+  .opt.sel .k{background:#fff;border-color:#fff;color:#8d1f34;font-weight:700;}
+  .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;}
+  .back{background:none;border:0;color:rgba(255,255,255,.35);font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.12em;cursor:pointer;padding:8px 0;}
+  .back:hover{color:var(--rose-soft);}
+  .hint{font-family:"Noto Sans SC",sans-serif;font-size:11px;color:rgba(255,255,255,.24);letter-spacing:.1em;}
+
+  /* ---------- 结果页 ---------- */
+  .rcard{padding:clamp(24px,4.6vw,40px);border-radius:26px;background:linear-gradient(170deg,rgba(212,59,94,.14),rgba(255,255,255,.03) 42%,rgba(255,255,255,.015));border:1px solid rgba(212,59,94,.28);box-shadow:0 40px 90px -50px rgba(212,59,94,.9);}
+  .rcode{display:inline-flex;gap:8px;align-items:center;font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#ffbccb;border:1px solid rgba(240,116,140,.45);padding:7px 14px;border-radius:999px;background:rgba(212,59,94,.14);}
+  .rtitle{font-size:clamp(32px,7vw,48px);font-weight:900;line-height:1.2;margin:18px 0 10px;background:linear-gradient(180deg,#fff,#ffc9d4 55%,#e0567a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em;}
+  .rone{font-size:16.5px;line-height:1.95;color:#f0d9e1;font-style:italic;padding-left:16px;border-left:2px solid rgba(212,59,94,.55);}
+
+  .bars{margin:30px 0 6px;display:grid;gap:12px;}
+  .bar{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:12px;}
+  .bar .bl{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.1em;color:var(--muted);}
+  .bar .bt{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;}
+  .bar .bt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8d1f34,#e0455f,#ff9aac);transition:width 1s cubic-bezier(.2,.8,.2,1);}
+  .bar .bv{font-family:"Noto Sans SC",sans-serif;font-size:11px;color:rgba(255,255,255,.45);text-align:right;}
+
+  .sec{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);}
+  .sec h3{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.34em;color:var(--rose-soft);font-weight:500;margin-bottom:12px;opacity:.9;}
+  .sec p{font-size:15px;line-height:2.05;color:#ddd0d7;}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .duo .box{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);}
+  .duo .box .lb{display:block;font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px;}
+  .duo .box .v{font-size:14.5px;line-height:1.6;color:#fff;}
+  .warn{margin-top:16px;padding:16px 18px;border-radius:14px;background:rgba(212,59,94,.1);border:1px solid rgba(212,59,94,.3);}
+  .warn .lb{display:block;font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.2em;color:#ffadb9;margin-bottom:8px;}
+  .warn .v{font-size:14.5px;line-height:1.75;color:#ffe3e8;}
+
+  .axes-detail{margin-top:34px;padding:22px;border-radius:18px;background:rgba(255,255,255,.026);border:1px solid var(--line);}
+  .axes-detail h4{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--muted);font-weight:500;margin-bottom:18px;}
+  .axes-detail .sub{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.22em;color:rgba(255,255,255,.3);margin:16px 0 10px;}
+  .mini{display:flex;flex-direction:column;gap:8px;}
+  .mini .row{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;}
+  .mini .row span.nm{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:#cbb9c3;}
+  .mini .row .tr{height:4px;border-radius:99px;background:rgba(255,255,255,.07);position:relative;overflow:hidden;}
+  .mini .row .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(212,59,94,.5),var(--rose-soft));transition:width .9s ease;}
+  .mini .row.top .nm{color:#fff;font-weight:500;}
+  .mini .row.top .tr i{background:linear-gradient(90deg,#e0455f,#ffb3c0);box-shadow:0 0 12px rgba(240,116,140,.6);}
+
+  .rfoot{display:flex;gap:12px;justify-content:center;margin-top:38px;flex-wrap:wrap;}
+
+  .all16{margin-top:44px;}
+  .all16 > summary{
+    cursor:pointer;list-style:none;font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.24em;
+    color:rgba(255,255,255,.5);text-align:center;padding:14px;border:1px solid var(--line);border-radius:12px;
+  }
+  .all16 > summary::-webkit-details-marker{display:none;}
+  .all16 > summary:hover{color:var(--rose-soft);border-color:rgba(212,59,94,.4);}
+  .grid16{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;}
+  .cell{padding:14px 15px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.075);}
+  .cell .cd{display:block;font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.18em;color:rgba(212,59,94,.75);margin-bottom:5px;}
+  .cell .nm{display:block;font-size:14px;color:#f3e6eb;margin-bottom:4px;}
+  .cell .ln{display:block;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.36);}
+
+  footer{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 24px 50px;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;line-height:1.9;color:rgba(255,255,255,.22);text-align:center;letter-spacing:.05em;}
+
+  @media (max-width:600px){
+    .duo{grid-template-columns:1fr;}
+    .grid16{grid-template-columns:1fr;}
+    .btn{padding:15px 32px;font-size:13px;}
+    .bar{grid-template-columns:56px 1fr 30px;}
+    .quizbar{top:53px;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<nav class="nav">
+  <div class="brand"><i class="dot"></i><span>BINGLIAN INDEX</span></div>
+  <div class="tag">16 型 · 病恋人格</div>
+</nav>
+
+<main>
+  <!-- ================= 开始页 ================= -->
+  <section id="screen-start" class="screen active">
+    <div class="hero">
+      <div class="eyebrow">SICK LOVE TYPOLOGY</div>
+      <h1 class="title">病恋体检测试</h1>
+      <div class="title-en">32 · SCENARIOS · 4 × 4</div>
+
+      <p class="lead">爱到某个深度，都会长出一点不正常。<br>不是诊断，是一面照见你如何抓住一个人的镜子。</p>
+
+      <div class="axis">
+        <div class="axis-row">
+          <span class="chip">上位</span><span class="chip">高压</span><span class="chip">平权</span><span class="chip">下位</span>
+        </div>
+        <div class="times">×</div>
+        <div class="axis-row">
+          <span class="chip alt">痴</span><span class="chip alt">执</span><span class="chip alt">冷</span><span class="chip alt">疯</span>
+        </div>
+        <div class="formula">关系姿态（你站哪儿） × 情感倾向（你怎么烧） = 16 种主风格</div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="item"><span class="num">32</span><span class="lb">情景题</span></div>
+        <div class="item"><span class="num">16</span><span class="lb">种主风格</span></div>
+        <div class="item"><span class="num">≈6</span><span class="lb">分钟</span></div>
+      </div>
+
+      <button class="btn" id="startBtn">开 始 测 试</button>
+      <p class="fineprint">凭第一反应作答，不要美化自己。<br>本测试为娱乐性质的人格叙事，非心理诊断工具。</p>
+    </div>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section id="screen-quiz" class="screen">
+    <div class="quizbar">
+      <div class="qmeta">
+        <span class="now" id="qNow">NO. 01</span>
+        <span id="qTotal">/ 32</span>
+      </div>
+      <div class="track"><i id="qBar"></i></div>
+    </div>
+    <div class="qcard">
+      <div class="qindex" id="qDim">情 景</div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="qfoot">
+        <button class="back" id="backBtn">← 上一题</button>
+        <span class="hint">选择后自动进入下一题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section id="screen-result" class="screen">
+    <div class="rcard">
+      <div class="rcode" id="rCode">上位 · 痴</div>
+      <h2 class="rtitle" id="rTitle">驯养式痴迷</h2>
+      <p class="rone" id="rOne"></p>
+
+      <div class="bars" id="rBars"></div>
+
+      <div class="sec">
+        <h3>你 是 怎 样 爱 的</h3>
+        <p id="rDesc"></p>
+      </div>
+
+      <div class="sec">
+        <h3>关 系 里 的 你</h3>
+        <p id="rMode"></p>
+        <div class="duo">
+          <div class="box"><span class="lb">最适配</span><span class="v" id="rMatch">—</span></div>
+          <div class="box"><span class="lb">最容易相克</span><span class="v" id="rClash">—</span></div>
+        </div>
+        <div class="warn">
+          <span class="lb">致 命 雷 区</span>
+          <span class="v" id="rTrap"></span>
+        </div>
+      </div>
+
+      <div class="axes-detail">
+        <h4>你 的 四 维 得 分</h4>
+        <div class="sub">关 系 姿 态</div>
+        <div class="mini" id="miniP"></div>
+        <div class="sub">情 感 倾 向</div>
+        <div class="mini" id="miniT"></div>
+      </div>
+
+      <div class="rfoot">
+        <button class="btn" id="againBtn">再 测 一 次</button>
+        <button class="btn ghost" id="copyBtn">复制结果文案</button>
+      </div>
+    </div>
+
+    <details class="all16">
+      <summary>查 看 全 部 1 6 种 主 风 格</summary>
+      <div class="grid16" id="grid16"></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  本测试为流行文化语境下的娱乐型人格叙事，不构成任何心理学、精神医学诊断或建议。<br>
+  若你的真实关系中存在持续的控制、威胁、人身伤害或跟踪行为，那不是「病恋」，那是需要求助与报警的事。
+</footer>
+
+<script>
+/* ============ 一、维度定义 ============ */
+const P_KEYS = ['up','press','equal','low'];
+const T_KEYS = ['chi','zhi','leng','feng'];
+const P_NAME = {up:'上位', press:'高压', equal:'平权', low:'下位'};
+const T_NAME = {chi:'痴', zhi:'执', leng:'冷', feng:'疯'};
+
+/* ============ 二、32 道情景题 ============ */
+const QUESTIONS = [
+  /* --- 关系姿态 16 题 --- */
+  {d:'p', q:'第一次约会，对方直接说：「今天的路线我定了，跟我走。」你的第一反应是——', o:[
+    {k:'equal', x:'「可以，下半场归我安排。」你顺手改掉了最后一站。'},
+    {k:'low',   x:'「好。」你连问都不问，把自己交了出去。'},
+    {k:'press', x:'「行啊，不过走错了要罚你。」你笑着答应，把代价挂在前面。'},
+    {k:'up',    x:'听完，然后说：「其实我们该走另一条路。」并且已经在带路了。'}
+  ]},
+  {d:'p', q:'对方当着朋友的面替你做了决定，你当场没说话。回家后——', o:[
+    {k:'press', x:'不提。但下次在同样的场合，你会替对方决定一次，而且做得更明显。'},
+    {k:'up',    x:'直接说清楚：这种事，下次我自己来。'},
+    {k:'equal', x:'「当着人可以，私下的账我们慢慢算。」把规则谈明白。'},
+    {k:'low',   x:'觉得被照顾了，甚至有点想再被这样对待一次。'}
+  ]},
+  {d:'p', q:'你们吵架，对方摔门出去。你一个人在屋里——', o:[
+    {k:'low',   x:'坐在门口，等那一声开门。'},
+    {k:'up',    x:'十分钟后发定位过去：「回来，我们谈完。」'},
+    {k:'press', x:'等对方回来，把这件事从头到尾复盘到对方无话可说。'},
+    {k:'equal', x:'各自冷静，第二天坐下来把规则重写一遍。'}
+  ]},
+  {d:'p', q:'对方说：「我这个人有点麻烦，你要不要重新考虑。」你——', o:[
+    {k:'press', x:'「越麻烦越好，我就没打算被烧到就退。」'},
+    {k:'up',    x:'「麻烦我处理得了。」'},
+    {k:'low',   x:'「我已经考虑完了。」'},
+    {k:'equal', x:'「那我们把麻烦都列出来，看谁的多。」'}
+  ]},
+  {d:'p', q:'你发现对方在跟一个你不认识的人频繁聊天。你会——', o:[
+    {k:'up',    x:'不问。先把那个人的底细弄清楚，再决定要不要开口。'},
+    {k:'press', x:'直接问，问到底，要求看完整记录。'},
+    {k:'equal', x:'坦白说你的不安，然后一起定边界。'},
+    {k:'low',   x:'什么都不说，只是从那天起回消息慢了一点。'}
+  ]},
+  {d:'p', q:'对方生病了，坚持不要你管。你——', o:[
+    {k:'press', x:'开始安排：请假、挂号、盯着把药吃完。'},
+    {k:'equal', x:'「你选：我留下，还是我每小时问一次。」'},
+    {k:'up',    x:'不管。但把药放在桌上，通知一句「吃了告诉我」。'},
+    {k:'low',   x:'安静坐在旁边，对方不说走，你就一直不走。'}
+  ]},
+  {d:'p', q:'一段关系里的「规矩」，你更认同哪一种？', o:[
+    {k:'up',    x:'我来定，但我允许你改。'},
+    {k:'press', x:'规矩就是拿来试探的，看谁撑到最后。'},
+    {k:'equal', x:'一起定，谁违反了谁受罚。'},
+    {k:'low',   x:'你定，我遵守——只要你一直需要我遵守。'}
+  ]},
+  {d:'p', q:'对方突然说：「我们分开一段时间吧。」你——', o:[
+    {k:'low',   x:'「好。」然后等，等到对方自己回来。'},
+    {k:'press', x:'「你说这句话的时候在想什么？」一句句逼到真话出来。'},
+    {k:'equal', x:'「多久？条件是什么？」把模糊变成条款。'},
+    {k:'up',    x:'「不。」一个字，然后开始解决真正的问题。'}
+  ]},
+  {d:'p', q:'你想要一样东西，对方明显不想给。', o:[
+    {k:'up',    x:'换个方式要，直到对方自己想开口给。'},
+    {k:'press', x:'反复提，一次次，直到对方疲惫地答应。'},
+    {k:'equal', x:'把话摊开，谈交换条件。'},
+    {k:'low',   x:'放弃，但让对方清楚地知道你放弃了。'}
+  ]},
+  {d:'p', q:'有人在你面前说对方的坏话。', o:[
+    {k:'press', x:'「继续说。」然后你把那个人说到闭嘴。'},
+    {k:'up',    x:'你不吵，你只是让那个人从此进不了你们的圈子。'},
+    {k:'equal', x:'让对方自己处理，事后问一句感觉如何。'},
+    {k:'low',   x:'你替对方挡了，但没告诉对方。'}
+  ]},
+  {d:'p', q:'凌晨一点，对方发来一句「在吗」。', o:[
+    {k:'up',    x:'「在。说。」'},
+    {k:'press', x:'「这个点，你是想我了还是出事了？说实话。」'},
+    {k:'low',   x:'秒回，然后一直等下一句。'},
+    {k:'equal', x:'直接打电话过去。'}
+  ]},
+  {d:'p', q:'你们第一次同居，关于空间的分配——', o:[
+    {k:'press', x:'抽屉全部可以互看，没有上锁的东西。'},
+    {k:'equal', x:'各有一间不容侵犯的房间，其余共享。'},
+    {k:'up',    x:'你来划分区域，公共区域归你管。'},
+    {k:'low',   x:'你把自己的东西收进一个箱子，随时可以搬。'}
+  ]},
+  {d:'p', q:'对方忘了你们的纪念日。', o:[
+    {k:'up',    x:'你不提，第二天让对方自己发现你消失了半天。'},
+    {k:'press', x:'把日历翻到那一页摆在桌上：「解释。」'},
+    {k:'low',   x:'「没关系。」然后一个人在浴室待了很久。'},
+    {k:'equal', x:'「我们定个提醒吧，两个人的。」'}
+  ]},
+  {d:'p', q:'在一段关系里，你最不能忍的是——', o:[
+    {k:'equal', x:'我被当成小孩。'},
+    {k:'low',   x:'我不被需要。'},
+    {k:'up',    x:'我做不了主。'},
+    {k:'press', x:'我说的话被当耳旁风。'}
+  ]},
+  {d:'p', q:'对方红着眼睛说：「我配不上你。」你——', o:[
+    {k:'press', x:'「那你打算怎么办？哭完就改。」'},
+    {k:'up',    x:'「配不配，由我说。」'},
+    {k:'low',   x:'「那我要你。」'},
+    {k:'equal', x:'「我们都不用配得上，我们只是选择留下。」'}
+  ]},
+  {d:'p', q:'想象十年后一个普通的晚上——', o:[
+    {k:'up',    x:'你在书房处理事情，对方在门口等你有空。'},
+    {k:'press', x:'你们刚吵完，正在和好，然后又要吵。'},
+    {k:'equal', x:'你们各自看书，偶尔说一句。'},
+    {k:'low',   x:'你在厨房，听见对方进门的声音，心跳还是会快。'}
+  ]},
+
+  /* --- 情感倾向 16 题 --- */
+  {d:'t', q:'你喜欢上一个人的时候，最先冒出来的念头是——', o:[
+    {k:'zhi',  x:'「我想知道对方一天里所有的时刻。」'},
+    {k:'chi',  x:'「我想一直待在对方附近。」'},
+    {k:'leng', x:'「我想看看对方崩掉会是什么样。」'},
+    {k:'feng', x:'「我想为对方做一件不可挽回的事。」'}
+  ]},
+  {d:'t', q:'对方三天没联系你。你会——', o:[
+    {k:'leng', x:'会想很多，但不会主动问。'},
+    {k:'chi',  x:'每小时看一次手机。'},
+    {k:'feng', x:'在第四天做一件让对方必须回应的事。'},
+    {k:'zhi',  x:'去确认对方这三天到底在做什么。'}
+  ]},
+  {d:'t', q:'关于对方的手机——', o:[
+    {k:'zhi',  x:'没看过，但我记住了密码。'},
+    {k:'leng', x:'没看过，也没问过。'},
+    {k:'chi',  x:'看过，看完哭了。'},
+    {k:'feng', x:'看过，还删掉了一条。'}
+  ]},
+  {d:'t', q:'对方提起前任。', o:[
+    {k:'leng', x:'你笑着听完，什么也没说。'},
+    {k:'chi',  x:'你当晚没睡。'},
+    {k:'zhi',  x:'「以后别提。」'},
+    {k:'feng', x:'你故意提自己的一段，看对方的反应。'}
+  ]},
+  {d:'t', q:'你最想让对方交给你的，是——', o:[
+    {k:'chi',  x:'全部的注意力。'},
+    {k:'zhi',  x:'全部的权限。'},
+    {k:'feng', x:'全部的失控。'},
+    {k:'leng', x:'全部的秘密。'}
+  ]},
+  {d:'t', q:'吵到最激烈的那一秒，你脑子里是——', o:[
+    {k:'chi',  x:'「别走，先别走。」'},
+    {k:'zhi',  x:'「我要赢。」'},
+    {k:'leng', x:'「让我看看你真正的样子。」'},
+    {k:'feng', x:'「毁掉也好。」'}
+  ]},
+  {d:'t', q:'对方睡着了，你在旁边——', o:[
+    {k:'chi',  x:'看着呼吸，看到天亮。'},
+    {k:'zhi',  x:'拿起了对方的手机。'},
+    {k:'feng', x:'把对方叫醒。'},
+    {k:'leng', x:'起身去阳台，站一会儿。'}
+  ]},
+  {d:'t', q:'你的爱更像什么？', o:[
+    {k:'zhi',  x:'一张网。'},
+    {k:'chi',  x:'一株藤蔓。'},
+    {k:'leng', x:'一把刀。'},
+    {k:'feng', x:'一场火。'}
+  ]},
+  {d:'t', q:'对方对你说了谎，被你发现了。', o:[
+    {k:'zhi',  x:'不揭穿，开始默默记录。'},
+    {k:'leng', x:'当场问，声音很轻。'},
+    {k:'chi',  x:'你哭了。'},
+    {k:'feng', x:'你说了更狠的一个谎。'}
+  ]},
+  {d:'t', q:'关系里最让你难受的瞬间是——', o:[
+    {k:'chi',  x:'对方心不在焉。'},
+    {k:'zhi',  x:'对方有事瞒着你。'},
+    {k:'feng', x:'对方对你完全没有情绪。'},
+    {k:'leng', x:'你突然看不懂对方了。'}
+  ]},
+  {d:'t', q:'如果对方要离开你，你会——', o:[
+    {k:'chi',  x:'抱住，不松手。'},
+    {k:'zhi',  x:'一样一样清算。'},
+    {k:'leng', x:'让对方走，然后永远记得。'},
+    {k:'feng', x:'让对方走不了。'}
+  ]},
+  {d:'t', q:'你更害怕哪一个自己？', o:[
+    {k:'chi',  x:'太黏人的自己。'},
+    {k:'zhi',  x:'太想控制别人的自己。'},
+    {k:'leng', x:'太冷的自己。'},
+    {k:'feng', x:'太容易把一切毁掉的自己。'}
+  ]},
+  {d:'t', q:'深夜你最长想的是——', o:[
+    {k:'chi',  x:'对方现在在干嘛。'},
+    {k:'zhi',  x:'对方有没有骗过我。'},
+    {k:'leng', x:'我到底爱不爱对方。'},
+    {k:'feng', x:'我们能不能一起消失一段时间。'}
+  ]},
+  {d:'t', q:'你在意对方的过去吗？', o:[
+    {k:'zhi',  x:'在意，每一秒都在意。'},
+    {k:'chi',  x:'不太在意，我只在意现在的温度。'},
+    {k:'leng', x:'好奇，但只当成资料。'},
+    {k:'feng', x:'在意到想把它重写一遍。'}
+  ]},
+  {d:'t', q:'对方送你的礼物，你会——', o:[
+    {k:'chi',  x:'天天带在身上。'},
+    {k:'zhi',  x:'收好，登记在某个地方。'},
+    {k:'leng', x:'放在抽屉里。'},
+    {k:'feng', x:'转送出去，看对方的反应。'}
+  ]},
+  {d:'t', q:'你最希望对方怎么形容你？', o:[
+    {k:'chi',  x:'「没有我不行。」'},
+    {k:'zhi',  x:'「只有我。」'},
+    {k:'feng', x:'「戒不掉。」'},
+    {k:'leng', x:'「看不懂。」'}
+  ]}
+];
+
+/* ============ 三、16 种结果 ============ */
+const RESULTS = {
+  'up-chi': {
+    t:'驯养式痴迷',
+    one:'我把你养成我的习惯，也把我养成你的必需品。',
+    bars:[['控制欲',84],['黏着度',88],['情绪烈度',64],['危险指数',58]],
+    desc:'你要的不是服从，是「你在我离开的时候会觉得少了点什么」。你不吼、不逼、不查手机，只是把生活缝得极密：水杯的位置、拖鞋的朝向、你睡前必须听见的那句话。你相信爱是可以训练的，也是可以被回收的。你的温柔本身就是一种驯养，而被驯养的人往往要过很久才发现自己已经走不出去。',
+    mode:'你是那种让人「被照顾到失去自理能力」的掌权者。你的控制藏在体贴里，对方很难指责你——因为你说不出你的坏处，你只是太好了，好到成了唯一。',
+    trap:'对方忽然说「这个我自己来」。',
+    match:'平权 · 痴（共谋者）', clash:'上位 · 冷（棋手）'
+  },
+  'up-zhi': {
+    t:'圈地者',
+    one:'名单上只能有一个名字，而笔在我手上。',
+    bars:[['控制欲',95],['黏着度',72],['情绪烈度',70],['危险指数',78]],
+    desc:'你的爱是一栋有边界的建筑。你清楚谁能进来、能待多久、能在哪个房间活动。你不叫嫉妒，你叫「管理」——你甚至会替对方筛掉不合适的朋友，理由是「为你好」，而你自己也真心这么认为。你要的是彻底的排他，且你从不掩饰这条底线。',
+    mode:'你划定的圈很稳，也很窄。圈里的人会被保护得很好，但会渐渐失去自己的社交坐标。你并不粗暴，你只是从不留缝隙。',
+    trap:'对方拥有一个你完全不知道的圈子。',
+    match:'下位 · 执（私产）', clash:'平权 · 冷（旁观同盟）'
+  },
+  'up-leng': {
+    t:'棋手',
+    one:'我算过你每一次心跳，包括你现在这一次。',
+    bars:[['控制欲',88],['黏着度',34],['情绪烈度',40],['危险指数',70]],
+    desc:'你观察，落子，再观察。你很少说「我爱你」，但你会提前三周安排一场看似偶然的相遇。你的爱像一笔长线投资：不喧哗，不索求，只持续地把对方的依赖复利滚大。你最大的享受不是拥有，而是「一切都在我预期之内」。',
+    mode:'你永远比对方早想三步。你给自由，但自由的边界是你画的。对方常常觉得你很懂他——因为你确实把他研究透了。',
+    trap:'出现一个你怎么算都算不准的人。',
+    match:'下位 · 冷（静默者）', clash:'高压 · 疯（引爆者）'
+  },
+  'up-feng': {
+    t:'暴君',
+    one:'我可以为你毁掉一切，包括你。',
+    bars:[['控制欲',92],['黏着度',80],['情绪烈度',98],['危险指数',96]],
+    desc:'你的爱是宣言式的。你要绝对、要立刻、要全世界起立见证。你不接受「以后再说」，因为在你心里，不确定的以后约等于不会来。你给出的浓度高到让人窒息，而你并不觉得那是失控——你觉得那才叫真诚。',
+    mode:'你在关系里像一场气候。对方要么学会在你的天气里生存，要么被卷走。你的爱有极强的感召力，也有极强的破坏半径。',
+    trap:'任何形式的搪塞与拖延。',
+    match:'下位 · 疯（沉溺者）', clash:'平权 · 冷（旁观同盟）'
+  },
+  'press-chi': {
+    t:'追猎者',
+    one:'你逃的时候，我才确定你还在。',
+    bars:[['控制欲',70],['黏着度',90],['情绪烈度',86],['危险指数',72]],
+    desc:'你需要张力才能确认爱。太平静的关系会让你怀疑它已经死了，所以你会推一把、刺一句、忽然冷淡三天，然后看对方会不会追回来。每一次追回来，你都像重新被爱了一遍。你不是故意折磨人，你只是无法相信不需要证明的东西。',
+    mode:'你在关系里制造波浪。你的热情是真的，你的试探也是真的。跟你在一起很累，但很难无聊。',
+    trap:'对方对你的推，毫无反应。',
+    match:'下位 · 痴（藤蔓）', clash:'平权 · 冷（旁观同盟）'
+  },
+  'press-zhi': {
+    t:'审判者',
+    one:'交代你今天，从早上七点开始。',
+    bars:[['控制欲',96],['黏着度',78],['情绪烈度',80],['危险指数',82]],
+    desc:'你的安全感建立在「完整信息」上。你要细节，因为细节骗不了人：几点吃的、坐在谁对面、那句话用的什么语气。你把盘问包装成关心，把审讯当成亲密。你并不觉得自己在控制，你只觉得「我们之间不该有秘密」。',
+    mode:'你会把对方的每一天逐格看完。对方最初会被你的在意打动，后来会被这种在意耗尽。',
+    trap:'一句「没什么」。',
+    match:'下位 · 执（私产）', clash:'上位 · 冷（棋手）'
+  },
+  'press-leng': {
+    t:'剥壳人',
+    one:'我要看你撑不住的那一秒。',
+    bars:[['控制欲',85],['黏着度',40],['情绪烈度',72],['危险指数',84]],
+    desc:'你对人的耐心像手术刀。你一层一层问下去，声音始终平稳，直到对方交出连自己都说不清的东西。那一刻你才觉得靠近了。你追求的不是陪伴，是「看穿」——而看穿之后，你往往会失去兴趣。',
+    mode:'你在关系里始终清醒。你给的压力不带情绪，因此更难拒绝；你像一面不会眨眼的镜子，让对方无处躲藏。',
+    trap:'对方的沉默比你的更硬。',
+    match:'下位 · 冷（静默者）', clash:'平权 · 痴（共谋者）'
+  },
+  'press-feng': {
+    t:'引爆者',
+    one:'一起炸掉，谁也别想干净。',
+    bars:[['控制欲',80],['黏着度',86],['情绪烈度',100],['危险指数',98]],
+    desc:'你的爱是一场不能退出的赌局。你不停加注，逼对方跟，因为只有把两个人都放到悬崖边上，你才相信这不是幻觉。你要的是共犯，不是伴侣。每一次极限拉扯之后的和好，都是你的燃料。',
+    mode:'你把关系推到极限，再在边缘把对方抱回来。你们的日常在「要散了」和「不能没有你」之间往返，强度极高，损耗极大。',
+    trap:'对方非常冷静地说出「我们到此为止」。',
+    match:'下位 · 疯（沉溺者） / 平权 · 疯（双生焰）', clash:'上位 · 冷（棋手）'
+  },
+  'equal-chi': {
+    t:'共谋者',
+    one:'我们说好，谁也不许先松手。',
+    bars:[['控制欲',52],['黏着度',92],['情绪烈度',60],['危险指数',45]],
+    desc:'你要平等，但平等的条款里写着「一起沉」。你不需要被管，也不需要管人，你只要两个人始终待在同一个温度里，谁先降温谁就违约。你的爱不激烈，但极密——密到对方很难有第二个人的位置。',
+    mode:'你们像一对合谋者，共享秘密、共享作息、共享情绪账户。你从不下命令，你只是温柔而坚定地要求「同步」。',
+    trap:'对方忽然变得很「成熟」，开始有自己的节奏。',
+    match:'上位 · 痴（驯养式痴迷）', clash:'高压 · 冷（剥壳人）'
+  },
+  'equal-zhi': {
+    t:'契约者',
+    one:'写下来，签字，然后互相占有。',
+    bars:[['控制欲',74],['黏着度',70],['情绪烈度',58],['危险指数',55]],
+    desc:'你把关系当合同：可以谈、可以改、可以违约，但必须明示。你要的从来不是单方面服从，是「对等抵押」——我给你多少权限，你就得给我多少。你讨厌暧昧，因为暧昧让人无法追责。',
+    mode:'你会把边界、频率、底线都讲得很清楚，然后严格遵守。看起来冷，实际上极其可靠；你在关系里提供的是一种罕见的东西：确定性。',
+    trap:'含糊其辞、模棱两可、「看情况吧」。',
+    match:'下位 · 执（私产）', clash:'高压 · 疯（引爆者）'
+  },
+  'equal-leng': {
+    t:'旁观同盟',
+    one:'我不救你，我陪你沉。',
+    bars:[['控制欲',36],['黏着度',44],['情绪烈度',32],['危险指数',28]],
+    desc:'你尊重对方的完整，也守住自己的完整。你们像两颗独立的星球，共享一条轨道。你的爱不热烈，但极其持久——你不查、不逼、不问太多，你只是始终在那里，让对方知道回来有人。',
+    mode:'你在关系里几乎不制造压力，因此常被误读为「不够爱」。但你的稳定本身就是一种强度：你从不因为情绪改变判断。',
+    trap:'对方要求你「表现得在乎一点」。',
+    match:'上位 · 冷（棋手）', clash:'高压 · 疯（引爆者）'
+  },
+  'equal-feng': {
+    t:'双生焰',
+    one:'我们互为人质，也互为出口。',
+    bars:[['控制欲',54],['黏着度',82],['情绪烈度',95],['危险指数',76]],
+    desc:'你要的是「对等的疯」。你可以给对方全部自由，前提是对方也用全部自由、每一次都选择你。赌注是自愿下的，但每一把都是全押。你受不了例行公事的爱，你要对方每一次说「我爱你」时都是刚打完一场仗。',
+    mode:'你们的关系像两台并排运转的发动机，互相点火。自由与烈度并存，一旦转速下降，你会自己去加一脚油。',
+    trap:'对方的爱变成日程表上的固定动作。',
+    match:'高压 · 疯（引爆者）', clash:'下位 · 冷（静默者）'
+  },
+  'low-chi': {
+    t:'藤蔓',
+    one:'你走到哪，我长到哪。',
+    bars:[['控制欲',20],['黏着度',96],['情绪烈度',62],['危险指数',48]],
+    desc:'你的爱是环境式的：你适应对方的光照、水分、作息，然后长得满墙都是。你不觉得这是牺牲，你觉得这是爱本来的形状。你最大的恐惧从来不是被伤害，是被不需要——那对你来说等于不存在。',
+    mode:'你把自己调成对方的形状，久了会忘记自己原本的形状。对方会依赖你，也会渐渐看不清你——因为你已经成了背景。',
+    trap:'对方说：「你能不能有自己的生活。」',
+    match:'上位 · 痴（驯养式痴迷） / 高压 · 痴（追猎者）', clash:'上位 · 冷（棋手）'
+  },
+  'low-zhi': {
+    t:'私产',
+    one:'我把自己登记在你名下。',
+    bars:[['控制欲',30],['黏着度',88],['情绪烈度',70],['危险指数',58]],
+    desc:'你主动交出权限，因为归属比自由更让你安心。你会反复确认「我是你的」，也要对方反复确认。你的忠诚是排他的，也要求被排他地保管——你不查对方，但你要求对方主动交代；你给对方全部，也要求对方全部收下。',
+    mode:'你在关系里是「被保管」的一方，但这种让渡本身是一种极强的绑定。对方很难放下一个把自己整个人交出来的人。',
+    trap:'对方把你「暂时放在一边」。',
+    match:'上位 · 执（圈地者） / 高压 · 执（审判者）', clash:'平权 · 冷（旁观同盟）'
+  },
+  'low-leng': {
+    t:'静默者',
+    one:'我不说，但我一直在。',
+    bars:[['控制欲',42],['黏着度',60],['情绪烈度',30],['危险指数',40]],
+    desc:'你的付出几乎没有声音。你不索取、不解释、也不离开。你用沉默表达一切，也用沉默惩罚对方——因为你确信，对方迟早会发现那种空白。你的爱像空气：存在时没人注意，抽走时全部窒息。',
+    mode:'你在关系里退到很后面，却在关键处从不缺席。你的沉默是一种压力，只是你自己不承认。',
+    trap:'对方真的没有发现。',
+    match:'上位 · 冷（棋手） / 高压 · 冷（剥壳人）', clash:'高压 · 疯（引爆者）'
+  },
+  'low-feng': {
+    t:'沉溺者',
+    one:'把我淹死，别让我上岸。',
+    bars:[['控制欲',26],['黏着度',98],['情绪烈度',97],['危险指数',86]],
+    desc:'你的爱没有刹车。你愿意被彻底卷进去，也愿意为那种被卷进去的感觉付出任何代价。你不是不怕，你是不想清醒——清醒意味着要计算得失，而你一旦开始计算，就会发现自己其实一直在赔。',
+    mode:'你在关系里全情投入，甚至主动要求对方更深一点、再狠一点。你的纵容会放大对方的任何倾向，包括危险的那些。',
+    trap:'对方忽然开始「为你考虑」，给你留退路。',
+    match:'上位 · 疯（暴君） / 高压 · 疯（引爆者）', clash:'平权 · 冷（旁观同盟）'
+  }
+};
+
+/* ============ 四、状态与渲染 ============ */
+const state = { idx:0, answers:new Array(QUESTIONS.length).fill(null) };
+
+const $ = id => document.getElementById(id);
+const screens = {start:$('screen-start'), quiz:$('screen-quiz'), result:$('screen-result')};
+
+function show(name){
+  Object.keys(screens).forEach(k => screens[k].classList.toggle('active', k===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  $('qNow').textContent = 'NO. ' + String(state.idx+1).padStart(2,'0');
+  $('qTotal').textContent = '/ ' + QUESTIONS.length;
+  $('qBar').style.width = (state.idx / QUESTIONS.length * 100) + '%';
+  $('qDim').textContent = q.d === 'p' ? '关 系 姿 态' : '情 感 倾 向';
+  $('qText').textContent = q.q;
+
+  const box = $('qOpts');
+  box.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (state.answers[state.idx] === i ? ' sel' : '');
+    b.innerHTML = '<span class="k">' + 'ABCD'[i] + '</span><span class="t"></span>';
+    b.querySelector('.t').textContent = opt.x;
+    b.addEventListener('click', () => choose(i));
+    box.appendChild(b);
+  });
+  $('backBtn').style.visibility = state.idx === 0 ? 'hidden' : 'visible';
+}
+
+let locked = false;
+function choose(i){
+  if (locked) return;
+  locked = true;
+  state.answers[state.idx] = i;
+  const opts = $('qOpts').children;
+  for (let n=0; n<opts.length; n++) opts[n].classList.toggle('sel', n===i);
+  $('qBar').style.width = ((state.idx+1) / QUESTIONS.length * 100) + '%';
+
+  setTimeout(() => {
+    locked = false;
+    if (state.idx < QUESTIONS.length - 1){
+      state.idx++;
+      renderQuestion();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      computeAndShow();
+    }
+  }, 380);
+}
+
+/* ---- 计分：主类 +1；平局按「该维度最后一次选择」破 ---- */
+function scoreDim(dim){
+  const keys = dim === 'p' ? P_KEYS : T_KEYS;
+  const s = {}; keys.forEach(k => s[k] = 0);
+  const lastPick = {};
+  QUESTIONS.forEach((q, i) => {
+    if (q.d !== dim) return;
+    const a = state.answers[i];
+    if (a === null) return;
+    const k = q.o[a].k;
+    s[k] += 1;
+    lastPick[k] = i;
+  });
+  const max = Math.max(...keys.map(k => s[k]));
+  const tied = keys.filter(k => s[k] === max);
+  let best = tied[0];
+  if (tied.length > 1){
+    tied.sort((a,b) => (lastPick[b] ?? -1) - (lastPick[a] ?? -1));
+    best = tied[0];
+  }
+  return { best, scores:s, max };
+}
+
+function computeAndShow(){
+  const p = scoreDim('p');
+  const t = scoreDim('t');
+  const res = RESULTS[p.best + '-' + t.best];
+
+  $('rCode').textContent = P_NAME[p.best] + ' · ' + T_NAME[t.best];
+  $('rTitle').textContent = res.t;
+  $('rOne').textContent = res.one;
+  $('rDesc').textContent = res.desc;
+  $('rMode').textContent = res.mode;
+  $('rTrap').textContent = res.trap;
+  $('rMatch').textContent = res.match;
+  $('rClash').textContent = res.clash;
+
+  /* 四维指数条 */
+  const bars = $('rBars');
+  bars.innerHTML = '';
+  res.bars.forEach(([label, val]) => {
+    const row = document.createElement('div');
+    row.className = 'bar';
+    row.innerHTML = '<span class="bl"></span><span class="bt"><i></i></span><span class="bv"></span>';
+    row.querySelector('.bl').textContent = label;
+    row.querySelector('.bv').textContent = val;
+    bars.appendChild(row);
+    requestAnimationFrame(() => setTimeout(() => { row.querySelector('.bt i').style.width = val + '%'; }, 120));
+  });
+
+  /* 两个维度的小条 */
+  const renderMini = (el, keys, names, data) => {
+    el.innerHTML = '';
+    keys.forEach(k => {
+      const row = document.createElement('div');
+      row.className = 'row' + (k === data.best ? ' top' : '');
+      row.innerHTML = '<span class="nm"></span><span class="tr"><i></i></span>';
+      row.querySelector('.nm').textContent = names[k];
+      el.appendChild(row);
+      const pct = data.max ? (data.scores[k] / data.max * 100) : 0;
+      requestAnimationFrame(() => setTimeout(() => { row.querySelector('.tr i').style.width = Math.max(pct, 4) + '%'; }, 200));
+    });
+  };
+  renderMini($('miniP'), P_KEYS, P_NAME, p);
+  renderMini($('miniT'), T_KEYS, T_NAME, t);
+
+  /* 全部 16 种 */
+  const grid = $('grid16');
+  if (!grid.dataset.done){
+    grid.innerHTML = '';
+    P_KEYS.forEach(pk => T_KEYS.forEach(tk => {
+      const r = RESULTS[pk + '-' + tk];
+      const c = document.createElement('div');
+      c.className = 'cell';
+      c.innerHTML = '<span class="cd"></span><span class="nm"></span><span class="ln"></span>';
+      c.querySelector('.cd').textContent = P_NAME[pk] + ' · ' + T_NAME[tk];
+      c.querySelector('.nm').textContent = r.t;
+      c.querySelector('.ln').textContent = r.one;
+      grid.appendChild(c);
+    }));
+    grid.dataset.done = '1';
+  }
+
+  show('result');
+  requestAnimationFrame(() => {
+    document.querySelectorAll('#screen-result .bar .bt i, #screen-result .mini .tr i').forEach(el => {
+      if (!el.style.width) el.style.width = '0%';
+    });
+  });
+}
+
+/* ============ 五、事件绑定 ============ */
+$('startBtn').addEventListener('click', () => {
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  renderQuestion();
+  show('quiz');
+});
+
+$('backBtn').addEventListener('click', () => {
+  if (state.idx > 0){
+    state.idx--;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+
+$('againBtn').addEventListener('click', () => {
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  renderQuestion();
+  show('quiz');
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const txt = '我的病恋主风格：' + $('rCode').textContent + ' —— ' + $('rTitle').textContent +
+              '\n「' + $('rOne').textContent + '」\n' + $('rDesc').textContent;
+  try{
+    await navigator.clipboard.writeText(txt);
+    $('copyBtn').textContent = '已 复 制 ✓';
+    setTimeout(() => { $('copyBtn').textContent = '复制结果文案'; }, 1800);
+  }catch(e){
+    $('copyBtn').textContent = '复制失败，请手动选中';
+    setTimeout(() => { $('copyBtn').textContent = '复制结果文案'; }, 2200);
+  }
+});
+</script>
+</body>
+</html>
